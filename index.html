@@ -4,81 +4,175 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nafiz Bin Azad — Portfolio</title>
+<meta name="description" content="Nafiz Bin Azad — CSE student at Southeast University, Dhaka. 43 web projects with live demos, including Hall Manager and Dhaka Bus Route Finder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  :root { --bg:#0b1f1a; --panel:#10291f; --line:#1e4032; --text:#e8f2ec; --muted:#9db8a9; --accent:#2fbf71; }
+  :root {
+    --bg:#0a1f18; --bg-soft:#0d2a20; --panel:#10291f; --panel-2:#0c231a;
+    --line:#1e4032; --text:#eaf4ee; --muted:#9db8a9; --faint:#7d9a8a;
+    --accent:#2fbf71; --accent-ink:#06231a;
+    --gold:#d9a441; --gold-soft:#3a2f14;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
   html { scroll-behavior:smooth; }
-  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; overflow-x:hidden; }
+  body { font-family:'Inter','Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; overflow-x:hidden; }
   a { color:var(--accent); text-decoration:none; }
-  .wrap { max-width:1060px; margin:0 auto; padding:0 20px; }
-  header { position:sticky; top:0; background:rgba(11,31,26,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); z-index:20; }
-  nav { display:flex; justify-content:space-between; align-items:center; padding:16px 0; }
-  nav .logo { font-weight:600; font-size:20px; color:var(--text); }
+  ::selection { background:var(--accent); color:var(--accent-ink); }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  .mono { font-family:'JetBrains Mono',ui-monospace,Menlo,monospace; }
+  .hidden { display:none !important; }
+
+  /* ---------- NAV ---------- */
+  header { position:sticky; top:0; background:rgba(10,31,24,.9); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); z-index:20; }
+  nav { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 0; }
+  nav .logo { font-weight:800; font-size:19px; color:var(--text); letter-spacing:-.02em; white-space:nowrap; }
   nav .logo span { color:var(--accent); }
-  nav ul { display:flex; gap:22px; list-style:none; }
-  nav ul a { color:var(--muted); font-size:15px; }
-  nav ul a:hover { color:var(--text); }
+  nav ul { display:flex; gap:4px; list-style:none; overflow-x:auto; scrollbar-width:none; }
+  nav ul::-webkit-scrollbar { display:none; }
+  nav ul a { color:var(--muted); font-size:14.5px; font-weight:500; padding:8px 12px; border-radius:8px; transition:color .15s var(--ease), background-color .15s var(--ease); white-space:nowrap; }
+  nav ul a:hover { color:var(--text); background:var(--panel); }
+  nav ul a.active { color:var(--accent); }
+  .nav-cta { flex:none; font-size:14px; font-weight:600; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:8px 16px; transition:border-color .15s var(--ease), background-color .15s var(--ease); }
+  .nav-cta:hover { border-color:var(--accent); background:var(--panel); }
 
   /* ---------- HERO ---------- */
-  .hero { position:relative; padding:64px 0 40px; }
-  .hero-grid { position:relative; display:grid; grid-template-columns:1.25fr .75fr; gap:36px; align-items:center; }
-  .badge { display:inline-flex; align-items:center; gap:8px; font-size:13.5px; color:var(--muted); }
-  .dot { width:9px; height:9px; border-radius:50%; background:var(--accent); }
-  .hero h1 { font-size:46px; font-weight:600; line-height:1.15; margin:16px 0 8px; }
+  .hero { position:relative; padding:72px 0 56px; }
+  .blob { position:absolute; border-radius:50%; filter:blur(90px); opacity:.35; pointer-events:none; }
+  .blob1 { width:340px; height:340px; background:#14532d; top:-80px; right:-60px; animation:drift 11s ease-in-out infinite alternate; }
+  .blob2 { width:260px; height:260px; background:#7c2d12; bottom:-90px; left:-70px; animation:drift 13s ease-in-out infinite alternate-reverse; }
+  @keyframes drift { from { transform:translate(0,0) scale(1); } to { transform:translate(-36px,28px) scale(1.12); } }
+  @keyframes heroIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  .hero-grid { position:relative; display:grid; grid-template-columns:1.25fr .75fr; gap:40px; align-items:center; }
+  .hero-grid > div:first-child { animation:heroIn .6s var(--ease) backwards; }
+  .badge { display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:500; color:var(--muted); }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--accent); animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { box-shadow:0 0 0 0 rgba(47,191,113,.5); } 50% { box-shadow:0 0 0 7px rgba(47,191,113,0); } }
+  .hero h1 { font-size:clamp(40px,6vw,62px); font-weight:800; line-height:1.08; letter-spacing:-.02em; margin:20px 0 12px; }
   .hero h1 span { color:var(--accent); }
-  .typed-line { font-size:20px; font-weight:600; color:var(--accent); min-height:32px; }
+  .typed-line { font-size:21px; font-weight:600; color:var(--accent); min-height:32px; }
   .caret { display:inline-block; width:3px; height:20px; background:var(--accent); vertical-align:-3px; margin-left:2px; animation:blink .8s step-end infinite; }
   @keyframes blink { 50% { opacity:0; } }
-  .hero p { color:var(--muted); margin:14px 0 24px; max-width:540px; }
-  .btn { display:inline-block; padding:12px 24px; border-radius:10px; font-weight:600; margin:4px 4px 4px 0; transition:filter .15s ease; }
-  .btn:hover { filter:brightness(1.12); }
-  .btn-solid { background:var(--accent); color:#06231a; }
+  .hero p.lede { color:var(--muted); font-size:17px; margin:16px 0 28px; max-width:560px; }
+  .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:12px 24px; border-radius:10px; font-weight:600; font-size:15px; transition:transform .15s var(--ease), filter .15s var(--ease), border-color .15s var(--ease), background-color .15s var(--ease); }
+  .btn:hover { transform:translateY(-2px); }
+  .btn-solid { background:var(--accent); color:var(--accent-ink); }
+  .btn-solid:hover { filter:brightness(1.12); }
   .btn-ghost { border:1px solid var(--line); color:var(--text); }
-  .photo-card { position:relative; padding:10px; background:var(--panel); border:1px solid var(--line); border-radius:20px; }
-  .photo-card img { width:100%; height:430px; object-fit:cover; object-position:center 18%; border-radius:12px; display:block; }
-  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:44px; }
-  .stat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; text-align:center; }
-  .stat .num { font-size:32px; font-weight:600; color:var(--accent); font-variant-numeric:tabular-nums; }
-  .stat .lbl { color:var(--muted); font-size:13.5px; }
+  .btn-ghost:hover { border-color:var(--accent); }
+  .photo-card { position:relative; padding:10px 10px 0; background:var(--panel); border:1px solid var(--line); border-radius:20px; animation:floaty 6s ease-in-out infinite; }
+  .photo-card img { width:100%; height:420px; object-fit:cover; object-position:center 18%; border-radius:12px; display:block; }
+  .photo-card figcaption { padding:12px 6px 14px; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; }
+  .photo-card figcaption b { color:var(--text); font-weight:600; }
+  @keyframes floaty { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:48px; animation:heroIn .6s .15s var(--ease) backwards; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 16px; text-align:center; }
+  .stat .num { font-size:40px; font-weight:800; letter-spacing:-.02em; color:var(--accent); font-variant-numeric:tabular-nums; line-height:1.1; }
+  .stat .lbl { color:var(--muted); font-size:13.5px; margin-top:4px; }
 
   /* ---------- SECTIONS ---------- */
-  section { padding:40px 0; }
-  h2 { font-size:27px; font-weight:600; margin-bottom:8px; }
-  .sub { color:var(--muted); margin-bottom:24px; max-width:720px; }
-  .reveal { opacity:0; transform:translateY(12px); transition:opacity .5s ease, transform .5s ease; }
+  section { padding:72px 0; scroll-margin-top:72px; }
+  .eyebrow { font-family:'JetBrains Mono',ui-monospace,Menlo,monospace; font-size:13px; font-weight:500; color:var(--gold); margin-bottom:12px; }
+  h2 { font-size:32px; font-weight:700; letter-spacing:-.02em; line-height:1.2; margin-bottom:10px; }
+  .sub { color:var(--muted); margin-bottom:28px; max-width:720px; font-size:16px; }
+  .reveal { opacity:0; transform:translateY(12px); transition:opacity .5s var(--ease), transform .5s var(--ease); }
   .reveal.visible { opacity:1; transform:none; }
+
+  /* ---------- ABOUT ---------- */
+  .now-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:28px; }
+  .now { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .now .k { font-family:'JetBrains Mono',ui-monospace,Menlo,monospace; font-size:12px; font-weight:600; color:var(--gold); margin-bottom:8px; }
+  .now p { color:var(--muted); font-size:14.5px; }
+  .now p b { color:var(--text); font-weight:600; }
+
+  /* ---------- SKILLS ---------- */
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .skill { margin-bottom:18px; }
+  .skill .row { display:flex; justify-content:space-between; font-size:14.5px; margin-bottom:8px; }
+  .skill .row span:last-child { color:var(--muted); font-family:'JetBrains Mono',ui-monospace,Menlo,monospace; font-size:13px; }
+  .bar { background:#0a2e21; border:1px solid var(--line); height:8px; border-radius:99px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; border-radius:99px; background:var(--accent); transition:width 1.2s var(--ease); }
+  .skill-group { margin-bottom:20px; }
+  .skill-group h3 { margin-bottom:12px; font-size:16px; font-weight:600; }
   .chips { display:flex; flex-wrap:wrap; gap:10px; }
-  .chip { background:var(--panel); border:1px solid var(--line); padding:8px 16px; border-radius:999px; font-size:14px; transition:border-color .15s ease; }
-  .chip:hover { border-color:var(--accent); }
-  .skill { margin-bottom:16px; }
-  .skill .row { display:flex; justify-content:space-between; font-size:14.5px; margin-bottom:6px; }
-  .skill .row span:last-child { color:var(--muted); }
-  .bar { background:#0a2e21; border:1px solid var(--line); height:10px; border-radius:99px; overflow:hidden; }
-  .bar i { display:block; height:100%; width:0; border-radius:99px; background:var(--accent); transition:width 1.2s ease; }
-  .cols { display:grid; grid-template-columns:1fr 1fr; gap:26px; }
-  .edu { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; padding:20px; }
-  .edu h3 { font-size:18px; font-weight:600; }
-  .edu .meta { color:var(--muted); font-size:13px; font-weight:500; }
-  .edu p { color:var(--muted); font-size:14.5px; margin-top:6px; }
-  .learn li { margin:0 0 10px 18px; color:var(--muted); }
-  .learn li b { color:var(--text); }
+  .chip { background:var(--panel); border:1px solid var(--line); padding:8px 16px; border-radius:999px; font-size:14px; transition:transform .15s var(--ease), border-color .15s var(--ease); }
+  .chip:hover { transform:translateY(-2px); border-color:var(--accent); }
+
+  /* ---------- PROJECTS ---------- */
+  .project-tools { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:8px; }
+  .project-search { flex:1 1 260px; max-width:420px; }
+  .project-search input { width:100%; padding:12px 16px; font-size:15px; font-family:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:10px; outline:none; transition:border-color .15s var(--ease); }
+  .project-search input::placeholder { color:var(--faint); }
+  .project-search input:focus { border-color:var(--accent); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; }
+  .f-chip { font-family:inherit; font-size:13.5px; font-weight:600; color:var(--muted); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:8px 16px; cursor:pointer; transition:color .15s var(--ease), background-color .15s var(--ease), border-color .15s var(--ease); }
+  .f-chip:hover { color:var(--text); border-color:var(--accent); }
+  .f-chip.active { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .f-chip .n { font-family:'JetBrains Mono',ui-monospace,Menlo,monospace; font-size:11px; opacity:.75; margin-left:2px; }
+  .project-count { font-family:'JetBrains Mono',ui-monospace,Menlo,monospace; font-size:13px; color:var(--muted); margin:0 0 20px; font-variant-numeric:tabular-nums; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; transition:border-color .18s ease; }
-  .card:hover { border-color:var(--accent); }
-  .card h3 { font-size:19px; font-weight:600; margin-bottom:8px; }
-  .card p { color:var(--muted); font-size:14.5px; min-height:64px; }
-  .card .links { margin-top:14px; display:flex; gap:16px; font-size:14px; font-weight:600; }
-  .tag { display:block; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:11px; color:var(--muted); margin-bottom:8px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px; transition:transform .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease); }
+  .card:hover { transform:translateY(-3px); border-color:var(--accent); box-shadow:0 12px 28px rgba(0,0,0,.3); }
+  .card h3 { font-size:19px; font-weight:700; letter-spacing:-.01em; margin-bottom:8px; }
+  .card p { color:var(--muted); font-size:14.5px; min-height:66px; }
+  .card .links { margin-top:16px; display:flex; gap:16px; font-size:14px; font-weight:600; }
+  .card .links a { transition:color .15s var(--ease); }
+  .card .links a.code { color:var(--muted); }
+  .card .links a.code:hover { color:var(--text); }
+  .tag { display:block; font-family:'JetBrains Mono',ui-monospace,Menlo,monospace; font-size:11px; font-weight:500; color:var(--muted); margin-bottom:10px; }
+  .tag.gold { color:var(--gold); }
+  @keyframes cardIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  #projects.visible .card { animation:cardIn .5s var(--ease) backwards; }
+  #projects.visible .card:nth-child(3n+2) { animation-delay:.06s; }
+  #projects.visible .card:nth-child(3n+3) { animation-delay:.12s; }
+  .no-projects { text-align:center; color:var(--muted); padding:40px 12px; background:var(--panel); border:1px dashed var(--line); border-radius:16px; }
   @media (min-width:761px){ .card.wide { grid-column:span 2; } }
-  footer { border-top:1px solid var(--line); text-align:center; color:var(--muted); padding:26px 0 34px; font-size:14px; }
-  #topBtn { position:fixed; right:18px; bottom:18px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--text); font-size:18px; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .3s; z-index:30; }
+
+  /* ---------- EDUCATION ---------- */
+  .timeline { position:relative; margin-top:8px; padding-left:28px; border-left:2px solid var(--line); }
+  .t-item { position:relative; padding:0 0 32px 12px; }
+  .t-item:last-child { padding-bottom:0; }
+  .t-item::before { content:''; position:absolute; left:-35px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--gold); border:3px solid var(--bg); box-shadow:0 0 0 2px var(--gold); }
+  .t-date { font-family:'JetBrains Mono',ui-monospace,Menlo,monospace; font-size:13px; color:var(--gold); margin-bottom:6px; }
+  .t-item h3 { font-size:19px; font-weight:700; letter-spacing:-.01em; }
+  .t-item p { color:var(--muted); font-size:14.5px; margin-top:6px; max-width:640px; }
+  .t-item p b { color:var(--text); font-weight:600; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .contact-card { display:flex; justify-content:space-between; align-items:center; gap:16px; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; color:var(--text); transition:transform .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease); }
+  .contact-card:hover { transform:translateY(-3px); border-color:var(--accent); box-shadow:0 12px 28px rgba(0,0,0,.3); }
+  .contact-card h3 { font-size:19px; font-weight:700; }
+  .contact-card p { color:var(--muted); font-size:14.5px; margin-top:4px; }
+  .contact-card .arrow { font-size:22px; color:var(--accent); flex:none; }
+
+  footer { border-top:1px solid var(--line); text-align:center; color:var(--muted); padding:28px 0 36px; font-size:14px; }
+  #topBtn { position:fixed; right:18px; bottom:18px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--text); font-size:18px; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .3s var(--ease), border-color .15s var(--ease); z-index:30; }
+  #topBtn:hover { border-color:var(--accent); }
   #topBtn.show { opacity:1; pointer-events:auto; }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    .blob1, .blob2, .dot, .photo-card, .caret { animation:none; }
+    .hero-grid > div:first-child, .stats, #projects.visible .card { animation:none; }
+  }
   @media (max-width:760px){
-    .hero-grid { grid-template-columns:1fr; }
-    .photo-card img { height:380px; }
-    .hero h1 { font-size:34px; }
-    .cols { grid-template-columns:1fr; }
-    nav ul { gap:13px; }
+    .hero { padding:56px 0 40px; }
+    .hero-grid { grid-template-columns:1fr; gap:28px; }
+    .photo-card img { height:360px; }
+    .hero h1 { font-size:38px; }
+    .cols { grid-template-columns:1fr; gap:24px; }
+    .now-grid { grid-template-columns:1fr; }
+    .contact-grid { grid-template-columns:1fr; }
+    section { padding:52px 0; }
+    .nav-cta { display:none; }
+    nav ul { mask-image:linear-gradient(90deg,#000 88%,transparent); -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); }
+    nav ul a { padding:8px; font-size:13.5px; }
+    .stat .num { font-size:32px; }
+    .blob1 { width:260px; height:260px; }
+    .blob2 { width:200px; height:200px; }
   }
 </style>
 </head>
@@ -86,33 +180,38 @@
 <header>
   <div class="wrap">
     <nav>
-      <div class="logo">nafiz<span>-xd</span></div>
+      <a class="logo" href="#top">nafiz<span>-xd</span></a>
       <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about" data-nav="about">About</a></li>
+        <li><a href="#skills" data-nav="skills">Skills</a></li>
+        <li><a href="#projects" data-nav="projects">Projects</a></li>
+        <li><a href="#education" data-nav="education">Education</a></li>
+        <li><a href="#contact" data-nav="contact">Contact</a></li>
       </ul>
+      <a class="nav-cta" href="https://github.com/nafiz-xd" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap" id="top">
   <!-- HERO -->
   <div class="hero">
+    <div class="blob blob1"></div><div class="blob blob2"></div>
     <div class="hero-grid">
       <div>
         <span class="badge"><span class="dot"></span> Open to learning &amp; collaboration</span>
         <h1>Hi, I'm <span>Nafiz Bin Azad</span></h1>
         <div class="typed-line"><span id="typed"></span><span class="caret"></span></div>
-        <p>I'm a Computer Science &amp; Engineering student at Southeast University (SEU), Dhaka. I build practical web apps — my latest is a hall management system used by a real college hall — and I create Bangla story videos as Story Space.</p>
-        <a class="btn btn-solid" href="#projects">View Projects</a>
-        <a class="btn btn-ghost" href="https://github.com/nafiz-xd" target="_blank" rel="noopener">GitHub Profile</a>
+        <p class="lede">I'm a Computer Science &amp; Engineering student at Southeast University (SEU), Dhaka. I build practical web apps — my latest is a hall management system used by a real college hall — and I create Bangla story videos as Story Space.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#projects">View Projects</a>
+          <a class="btn btn-ghost" href="https://github.com/nafiz-xd" target="_blank" rel="noopener">GitHub Profile</a>
+        </div>
       </div>
-      <div class="photo-card">
+      <figure class="photo-card">
         <img src="profile.jpg" alt="Nafiz Bin Azad">
-      </div>
+        <figcaption><b>Nafiz Bin Azad</b><span>Dhaka, Bangladesh</span></figcaption>
+      </figure>
     </div>
     <div class="stats">
       <div class="stat"><div class="num" data-count="43">0</div><div class="lbl">Projects Built</div></div>
@@ -123,17 +222,19 @@
 
   <!-- ABOUT -->
   <section id="about" class="reveal">
+    <p class="eyebrow">01 / About</p>
     <h2>About Me</h2>
     <p class="sub">I like building tools that solve real problems for real people. The Hall Manager app I built is used every day by my father's college hall for admissions, monthly payments and printed receipts — with real login and cloud sync. Right now I'm focused on getting strong at C programming and modern web development, one project at a time.</p>
-    <ul class="learn">
-      <li><b>Currently working on:</b> Hall Manager — hall admission &amp; payment system (PTEC Boys Hall)</li>
-      <li><b>Currently learning:</b> C programming (functions, parameters &amp; return values) and JavaScript</li>
-      <li><b>Also:</b> Bangla story video creator (Story Space) — Instagram <a href="https://instagram.com/nafiz.xd" target="_blank" rel="noopener">@nafiz.xd</a></li>
-    </ul>
+    <div class="now-grid">
+      <div class="now"><div class="k">Now</div><p><b>Hall Manager</b> — hall admission &amp; payment system (PTEC Boys Hall)</p></div>
+      <div class="now"><div class="k">Learning</div><p><b>C programming</b> (functions, parameters &amp; return values) and JavaScript</p></div>
+      <div class="now"><div class="k">Also</div><p><b>Bangla story videos</b> as Story Space — Instagram <a href="https://instagram.com/nafiz.xd" target="_blank" rel="noopener">@nafiz.xd</a></p></div>
+    </div>
   </section>
 
   <!-- SKILLS -->
   <section id="skills" class="reveal">
+    <p class="eyebrow">02 / Skills</p>
     <h2>Skills &amp; Tools</h2>
     <p class="sub">Growing every week:</p>
     <div class="cols">
@@ -145,296 +246,337 @@
         <div class="skill"><div class="row"><span>JavaScript</span><span>45%</span></div><div class="bar"><i data-w="45"></i></div></div>
       </div>
       <div>
-        <h3 style="margin-bottom:12px;font-size:16.5px">Languages</h3>
-        <div class="chips" style="margin-bottom:20px"><span class="chip">C</span><span class="chip">JavaScript</span></div>
-        <h3 style="margin-bottom:12px;font-size:16.5px">Web</h3>
-        <div class="chips" style="margin-bottom:20px"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Responsive Design</span></div>
-        <h3 style="margin-bottom:12px;font-size:16.5px">Tools &amp; Platforms</h3>
-        <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitHub Pages</span><span class="chip">Supabase</span><span class="chip">Netlify</span></div>
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <div class="chips"><span class="chip">C</span><span class="chip">JavaScript</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Web</h3>
+          <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Responsive Design</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Tools &amp; Platforms</h3>
+          <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitHub Pages</span><span class="chip">Supabase</span><span class="chip">Netlify</span></div>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section id="education" class="reveal">
-    <h2>Education</h2>
-    <p class="sub">My academic background:</p>
-    <div class="edu">
-      <div class="meta">University · 2023–2027 · Current</div>
-      <h3>Southeast University, Dhaka</h3>
-      <p><b style="color:var(--text)">B.Sc. in Computer Science &amp; Engineering</b> — focusing on programming fundamentals, problem solving and software development.</p>
-    </div>
-    <div class="edu" style="margin-top:16px">
-      <div class="meta">College · HSC 2022</div>
-      <h3>Pabna College, Pabna</h3>
-      <p><b style="color:var(--text)">Higher Secondary Certificate (HSC)</b> — passed in 2022.</p>
     </div>
   </section>
 
   <!-- PROJECTS -->
   <section id="projects" class="reveal">
+    <p class="eyebrow">03 / Projects</p>
     <h2>My Projects</h2>
-    <p class="sub">Every project has a live demo — click and try it:</p>
-    <div class="grid">
-      <div class="card wide">
-        <span class="tag">Featured</span>
+    <p class="sub">Every project has a live demo — filter by type or search, then click and try it:</p>
+    <div class="project-tools">
+      <div class="project-search"><input id="projectSearch" type="search" placeholder="Search projects…" autocomplete="off" aria-label="Search projects"></div>
+      <div class="filters" role="group" aria-label="Filter projects by type">
+        <button class="f-chip active" data-filter="all">All <span class="n">43</span></button>
+        <button class="f-chip" data-filter="featured">Featured <span class="n">2</span></button>
+        <button class="f-chip" data-filter="app">App <span class="n">21</span></button>
+        <button class="f-chip" data-filter="tool">Tool <span class="n">16</span></button>
+        <button class="f-chip" data-filter="game">Game <span class="n">2</span></button>
+        <button class="f-chip" data-filter="learning">Learning <span class="n">2</span></button>
+        <button class="f-chip" data-filter="api">API <span class="n">1</span></button>
+      </div>
+    </div>
+    <p class="project-count" id="projectCount">Showing 43 of 43 projects</p>
+    <div class="grid" id="projectGrid">
+      <div class="card wide" data-cat="app" data-featured="1">
+        <span class="tag gold">Featured</span>
         <h3>Hall Manager</h3>
         <p>Hall management web app for PTEC Boys Hall — admissions, monthly payments, Due (P+C) tracking, printable money receipts, real login with cloud sync, installable PWA.</p>
-        <div class="links"><a href="https://ptechallmanagement.netlify.app" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/hall-manager" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://ptechallmanagement.netlify.app" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/hall-manager" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>CGPA Calculator</h3>
         <p>Calculate semester GPA and overall CGPA using the standard Bangladesh UGC grading scale. Add courses, credits and grades — get instant results.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/cgpa-calculator/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/cgpa-calculator" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/cgpa-calculator/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/cgpa-calculator" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Expense Tracker</h3>
         <p>Track daily income and expenses with categories and a visual breakdown. Your data stays saved in your own browser.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/expense-tracker/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/expense-tracker" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/expense-tracker/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/expense-tracker" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="api" data-featured="0">
         <span class="tag">API</span>
         <h3>Weather App</h3>
         <p>Live weather for any city in the world — current conditions plus a 7-day forecast, powered by the free Open-Meteo API.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/weather-app/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/weather-app" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/weather-app/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/weather-app" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="game" data-featured="0">
         <span class="tag">Game</span>
         <h3>Quiz App</h3>
         <p>A general knowledge quiz with a per-question timer, progress bar and instant score. How many can you get right?</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/quiz-app/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/quiz-app" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/quiz-app/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/quiz-app" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Smart tool</span>
         <h3>Electricity Bill Calculator</h3>
         <p>Slab-wise Bangladesh electricity bills (DESCO/DPDC tariff) with a prepaid recharge planner, appliance cost estimator and monthly history chart.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/electricity-bill-calculator/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/electricity-bill-calculator" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/electricity-bill-calculator/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/electricity-bill-calculator" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>ShopCart</h3>
         <p>Demo online shop with live search, filters, wishlist, a working cart, promo codes, smart delivery charges and a checkout flow.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/shopcart/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/shopcart" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/shopcart/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/shopcart" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Room Booking</h3>
         <p>Browse rooms, pick check-in/check-out dates and get a live price with nights calculated automatically. Bookings are saved in the browser.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/room-booking/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/room-booking" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/room-booking/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/room-booking" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Complaint Box</h3>
         <p>Report local problems — roads, water, electricity, garbage — and track them from Pending to Resolved, with a live stats dashboard.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/complaint-box/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/complaint-box" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/complaint-box/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/complaint-box" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Mess Meal Manager</h3>
         <p>Track daily meals and bazar costs for a mess or hostel, calculate the meal rate automatically and split the monthly bill fairly per person.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/mess-meal-manager/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/mess-meal-manager" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/mess-meal-manager/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/mess-meal-manager" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card wide">
+      <div class="card wide" data-cat="app" data-featured="1">
         <span class="tag">App</span>
         <h3>Dhaka Bus Route Finder</h3>
         <p>A public transport app for Dhaka — plan journeys across 227 buses and the MRT-6 metro with transfers, fares, travel times and a live map. Bilingual (EN/বাংলা), installable PWA.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/bus-route-finder/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/bus-route-finder" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/bus-route-finder/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/bus-route-finder" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>Study Timer</h3>
         <p>A Pomodoro focus timer with subject tracking, a 7-day study chart and subject-wise history — built for students who study in sprints.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/study-timer/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/study-timer" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/study-timer/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/study-timer" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Class Routine Maker</h3>
         <p>Build your weekly class routine, see today's classes highlighted automatically and print a clean copy for your wall.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/class-routine-maker/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/class-routine-maker" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/class-routine-maker/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/class-routine-maker" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="game" data-featured="0">
         <span class="tag">Game</span>
         <h3>Typing Speed Test</h3>
         <p>Test your typing speed in English and Bangla with live right/wrong highlighting, WPM and accuracy results, and best-score history.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/typing-speed-test/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/typing-speed-test" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/typing-speed-test/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/typing-speed-test" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Bangla Recipe Book</h3>
         <p>Classic Bangladeshi recipes with real photos — search by ingredient, filter by category and save your favorites.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/bangla-recipe-book/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/bangla-recipe-book" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/bangla-recipe-book/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/bangla-recipe-book" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Tuition Finder</h3>
         <p>Find tutors in Dhaka by subject, class and area — or post a tuition and get matched. Real photos, live filters.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/tuition-finder/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/tuition-finder" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/tuition-finder/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/tuition-finder" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>Job Circular Tracker</h3>
         <p>Bangladesh job circulars with live deadline countdowns, category filters and bookmarks — never miss a last date.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/job-circular-tracker/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/job-circular-tracker" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/job-circular-tracker/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/job-circular-tracker" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>Bangla Typing Tutor</h3>
         <p>Practice Bangla typing with per-character feedback, live WPM and accuracy, and graded lessons.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/bangla-typing-tutor/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/bangla-typing-tutor" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/bangla-typing-tutor/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/bangla-typing-tutor" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>Bill Splitter</h3>
         <p>Split group bills fairly — add people and items, get per-person totals and the simplest who-pays-whom settlement.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/bill-splitter/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/bill-splitter" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/bill-splitter/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/bill-splitter" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>Bangla Calendar</h3>
         <p>A full Bengali calendar with instant Gregorian ↔ Bangla date conversion and Bangladeshi public holidays.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/bangla-calendar/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/bangla-calendar" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/bangla-calendar/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/bangla-calendar" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Admission Tracker</h3>
         <p>Track Bangladesh university admission deadlines with countdowns and your own application checklist.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/admission-tracker/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/admission-tracker" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/admission-tracker/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/admission-tracker" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="learning" data-featured="0">
         <span class="tag">Learning</span>
         <h3>C Programming Practice</h3>
         <p>My C learning hub — every topic explained in Bangla with example programs and a practice checklist.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/c-programming-practice/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/c-programming-practice" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/c-programming-practice/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/c-programming-practice" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Blood Donor Finder</h3>
         <p>Find blood donors by group and area — compatibility-aware search, urgent badges and donor registration.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/blood-donor-finder/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/blood-donor-finder" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/blood-donor-finder/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/blood-donor-finder" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Prayer Time App</h3>
         <p>Dhaka prayer times with a ticking next-prayer countdown, today's Hijri date and a sun-arc day progress.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/prayer-time-app/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/prayer-time-app" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/prayer-time-app/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/prayer-time-app" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Habit Tracker</h3>
         <p>Build daily habits like a quest — streaks, XP and levels, a weekly activity chart, and a ready-to-run Supabase schema for cloud sync.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/habit-tracker/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/habit-tracker" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/habit-tracker/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/habit-tracker" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>Currency Converter BD</h3>
         <p>Live exchange rates to and from BDT with a remittance mode, offline-cached rates and a 7-day trend chart that builds from your own visits.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/currency-converter-bd/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/currency-converter-bd" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/currency-converter-bd/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/currency-converter-bd" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>Photo ID Maker</h3>
         <p>Make exact passport and stamp-size photos right in the browser — crop, zoom, download at 300 DPI or get a printable 4R sheet of copies.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/photo-id-maker/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/photo-id-maker" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/photo-id-maker/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/photo-id-maker" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>QR Code Generator & Scanner</h3>
         <p>Create QR codes for text, WiFi, bKash and vCards with a saved history — and scan any code with your camera or from an image.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/qr-code-generator/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/qr-code-generator" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/qr-code-generator/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/qr-code-generator" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Medication Reminder</h3>
         <p>Medicine schedules with one-tap dose check-offs, stock countdown with low-stock alerts and a weekly adherence chart.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/medication-reminder/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/medication-reminder" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/medication-reminder/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/medication-reminder" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>Freelance Invoice Maker</h3>
         <p>A freelancer's invoice desk — saved clients, BDT/USD totals with conversion, invoice history and a clean print-ready invoice.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/freelance-invoice-maker/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/freelance-invoice-maker" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/freelance-invoice-maker/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/freelance-invoice-maker" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Dhaka AQI Tracker</h3>
         <p>Live air quality for Dhaka areas — a big AQI gauge that changes colour with the air, PM2.5/PM10 readings and a 7-day history strip.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/dhaka-aqi-tracker/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/dhaka-aqi-tracker" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/dhaka-aqi-tracker/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/dhaka-aqi-tracker" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>Gold Price BD</h3>
         <p>Bangladesh gold price calculator — 22/21/18 karat rates, bhori-gram-ana conversion, making charge + VAT, and a real BAJUS price-history chart.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/gold-price-bd/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/gold-price-bd" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/gold-price-bd/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/gold-price-bd" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>FD &amp; DPS Calculator BD</h3>
         <p>Bank FD/DPS calculator with real Bangladeshi bank rates — maturity values, monthly growth chart and a best-bank comparison table.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/fd-dps-calculator-bd/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/fd-dps-calculator-bd" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/fd-dps-calculator-bd/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/fd-dps-calculator-bd" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="learning" data-featured="0">
         <span class="tag">Learning</span>
         <h3>Bangla Flashcard Maker</h3>
         <p>Build your own flashcard decks and quiz yourself — 3D flip cards, wrong cards recur until you know them, progress charts per deck.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/bangla-flashcard-maker/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/bangla-flashcard-maker" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/bangla-flashcard-maker/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/bangla-flashcard-maker" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Calorie Counter BD</h3>
         <p>Bangla food calorie counter — deshi foods with real photos, daily log, goal vs actual tracking and a 7-day chart.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/calorie-counter-bd/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/calorie-counter-bd" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/calorie-counter-bd/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/calorie-counter-bd" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>Bus Fare Calculator BD</h3>
         <p>Bus fares from the real BRTA per-km rates — student half fare, city + inter-district fares, popular routes and a fare history.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/bus-fare-calculator-bd/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/bus-fare-calculator-bd" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/bus-fare-calculator-bd/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/bus-fare-calculator-bd" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Quran Reader BD</h3>
         <p>Read the Quran in Bangla — all 114 surahs with Arabic text and Bengali translation, bookmarks, reading progress and 30-juz navigation.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/quran-reader-bd/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/quran-reader-bd" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/quran-reader-bd/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/quran-reader-bd" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Cricket Score BD</h3>
         <p>Bangladesh cricket hub — upcoming fixtures, recent results, player stats, WTC table and a countdown to the next match.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/cricket-score-bd/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/cricket-score-bd" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/cricket-score-bd/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/cricket-score-bd" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>Freelance Rate Calculator</h3>
         <p>Find your freelance rate — hourly and project pricing from income, expenses and billable hours, with live BDT/USD conversion and saved rate scenarios.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/freelance-rate-calculator/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/freelance-rate-calculator" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/freelance-rate-calculator/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/freelance-rate-calculator" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Emergency Numbers BD</h3>
         <p>Every emergency number in Bangladesh in one place — 999, police, fire service, ambulance and hospitals, with one-tap calling and offline access.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/emergency-numbers-bd/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/emergency-numbers-bd" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/emergency-numbers-bd/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/emergency-numbers-bd" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="app" data-featured="0">
         <span class="tag">App</span>
         <h3>Street Food Finder BD</h3>
         <p>Dhaka's best street food on one plate — real photos, area and price filters, ratings and Google Maps directions for 12 famous spots.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/street-food-finder-bd/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/street-food-finder-bd" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/street-food-finder-bd/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/street-food-finder-bd" target="_blank" rel="noopener">Code</a></div>
       </div>
-      <div class="card">
+      <div class="card" data-cat="tool" data-featured="0">
         <span class="tag">Tool</span>
         <h3>Bangla Font Converter</h3>
         <p>Convert Bangla text between Bijoy and Unicode instantly — live preview, copy button and quick phrases, right in the browser.</p>
-        <div class="links"><a href="https://nafiz-xd.github.io/bangla-font-converter/" target="_blank" rel="noopener">Live Demo →</a><a href="https://github.com/nafiz-xd/bangla-font-converter" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://nafiz-xd.github.io/bangla-font-converter/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/bangla-font-converter" target="_blank" rel="noopener">Code</a></div>
+      </div>
+      <div class="card" data-cat="site" data-featured="0">
+        <span class="tag">Site</span>
+        <h3>Portfolio Website</h3>
+        <p>This very site — my personal portfolio. Dark green design, animated hero, filterable project wall, built with plain HTML, CSS and JavaScript.</p>
+        <div class="links"><a href="https://nafiz-xd.github.io/portfolio-website/" target="_blank" rel="noopener">Live Demo →</a><a class="code" href="https://github.com/nafiz-xd/portfolio-website" target="_blank" rel="noopener">Code</a></div>
+      </div>
+    </div>
+    <p class="no-projects hidden" id="noProjects">No project matches that — try another word or filter.</p>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="reveal">
+    <p class="eyebrow">04 / Education</p>
+    <h2>Education</h2>
+    <p class="sub">My academic background:</p>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-date">2023 – 2027 · Current</div>
+        <h3>Southeast University, Dhaka</h3>
+        <p><b>B.Sc. in Computer Science &amp; Engineering</b> — focusing on programming fundamentals, problem solving and software development.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">HSC · 2022</div>
+        <h3>Pabna College, Pabna</h3>
+        <p><b>Higher Secondary Certificate (HSC)</b> — passed in 2022.</p>
       </div>
     </div>
   </section>
 
   <!-- CONTACT -->
   <section id="contact" class="reveal">
+    <p class="eyebrow">05 / Contact</p>
     <h2>Get in Touch</h2>
-    <p class="sub">Find me on <a href="https://github.com/nafiz-xd" target="_blank" rel="noopener">GitHub</a> or on Instagram — <a href="https://instagram.com/nafiz.xd" target="_blank" rel="noopener">@nafiz.xd</a>.</p>
+    <p class="sub">The fastest way to reach me — my code lives on GitHub, my videos on Instagram:</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="https://github.com/nafiz-xd" target="_blank" rel="noopener">
+        <div><h3>GitHub</h3><p>github.com/nafiz-xd — 43 projects, all open source</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="contact-card" href="https://instagram.com/nafiz.xd" target="_blank" rel="noopener">
+        <div><h3>Instagram</h3><p>@nafiz.xd — Bangla story videos as Story Space</p></div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
   </section>
 </div>
 
@@ -489,6 +631,44 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.style.width = e.target.dataset.w + '%'; bio.unobserve(e.target); } });
   }, { threshold: 0.4 });
   document.querySelectorAll('.bar i').forEach(el => bio.observe(el));
+
+  // Scrollspy: highlight the nav link of the section in view
+  const navLinks = document.querySelectorAll('nav ul a[data-nav]');
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach(a => a.classList.toggle('active', a.dataset.nav === e.target.id));
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  ['about', 'skills', 'projects', 'education', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) spy.observe(s); });
+
+  // Project filter + live search
+  const fChips = document.querySelectorAll('.f-chip');
+  const searchInput = document.getElementById('projectSearch');
+  const cards = Array.from(document.querySelectorAll('#projectGrid .card'));
+  const countEl = document.getElementById('projectCount');
+  const noProjects = document.getElementById('noProjects');
+  let activeCat = 'all';
+  function applyFilter() {
+    const q = searchInput.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(c => {
+      const inCat = activeCat === 'all' || (activeCat === 'featured' ? c.dataset.featured === '1' : c.dataset.cat === activeCat);
+      const hay = (c.querySelector('h3').textContent + ' ' + c.querySelector('p').textContent).toLowerCase();
+      const ok = inCat && (!q || hay.includes(q));
+      c.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    });
+    countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' projects';
+    noProjects.classList.toggle('hidden', shown > 0);
+  }
+  fChips.forEach(ch => ch.addEventListener('click', () => {
+    fChips.forEach(x => x.classList.remove('active'));
+    ch.classList.add('active');
+    activeCat = ch.dataset.filter;
+    applyFilter();
+  }));
+  searchInput.addEventListener('input', applyFilter);
 
   // Back to top visibility
   const topBtn = document.getElementById('topBtn');
