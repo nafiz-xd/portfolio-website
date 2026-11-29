@@ -503,10 +503,6 @@
   .goal-bar { height:9px; background:var(--paper-2); border:1px solid var(--line); border-radius:99px; overflow:hidden; margin-top:10px; }
   .goal-bar i { display:block; height:100%; width:86%; background:var(--sky); border-radius:99px; }
   .project-actions { margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; }
-  .radar-wrap { display:flex; gap:28px; align-items:center; flex-wrap:wrap; margin-top:8px; }
-  .radar-wrap svg { flex:none; max-width:100%; height:auto; }
-  .radar-legend { list-style:none; display:flex; flex-direction:column; gap:8px; font-size:14.5px; }
-  .radar-legend b { font-family:'JetBrains Mono',ui-monospace,Menlo,monospace; color:var(--sky-deep); }
   .faq-list details { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:12px; }
   .faq-list summary { cursor:pointer; font-weight:600; font-size:15.5px; color:var(--ink); }
   .faq-list p { color:var(--muted); font-size:14.5px; margin-top:10px; }
@@ -698,32 +694,7 @@
           <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitHub Pages</span><span class="chip">Supabase</span><span class="chip">Netlify</span></div>
         </div>
       </div>
-    <div class="radar-wrap">
-        <svg viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Skills radar chart: HTML 80 percent, CSS 70, C 65, Git and GitHub 60, JavaScript 45">
-        <polygon points="150.0,125.0 173.8,142.3 164.7,170.2 135.3,170.2 126.2,142.3" style="fill:none;stroke:var(--line-2);stroke-width:1" />
-        <polygon points="150.0,100.0 197.6,134.5 179.4,190.5 120.6,190.5 102.4,134.5" style="fill:none;stroke:var(--line-2);stroke-width:1" />
-        <polygon points="150.0,75.0 221.3,126.8 194.1,210.7 105.9,210.7 78.7,126.8" style="fill:none;stroke:var(--line-2);stroke-width:1" />
-        <polygon points="150.0,50.0 245.1,119.1 208.8,230.9 91.2,230.9 54.9,119.1" style="fill:none;stroke:var(--line-2);stroke-width:1" />
-        <line x1="150" y1="150" x2="150.0" y2="50.0" style="stroke:var(--line-2);stroke-width:1" />
-        <line x1="150" y1="150" x2="245.1" y2="119.1" style="stroke:var(--line-2);stroke-width:1" />
-        <line x1="150" y1="150" x2="208.8" y2="230.9" style="stroke:var(--line-2);stroke-width:1" />
-        <line x1="150" y1="150" x2="91.2" y2="230.9" style="stroke:var(--line-2);stroke-width:1" />
-        <line x1="150" y1="150" x2="54.9" y2="119.1" style="stroke:var(--line-2);stroke-width:1" />
-        <polygon points="150.0,70.0 216.6,128.4 188.2,202.6 114.7,198.5 107.2,136.1" style="fill:rgba(2,132,199,.22);stroke:var(--sky);stroke-width:2" />
-        <circle cx="150.0" cy="70.0" r="4" style="fill:var(--sky)" />
-        <circle cx="216.6" cy="128.4" r="4" style="fill:var(--sky)" />
-        <circle cx="188.2" cy="202.6" r="4" style="fill:var(--sky)" />
-        <circle cx="114.7" cy="198.5" r="4" style="fill:var(--sky)" />
-        <circle cx="107.2" cy="136.1" r="4" style="fill:var(--sky)" />
-        <text x="150.0" y="34.0" text-anchor="middle" style="fill:var(--muted);font-size:12px;font-family:Inter,system-ui,sans-serif">HTML</text>
-        <text x="260.3" y="114.2" text-anchor="middle" style="fill:var(--muted);font-size:12px;font-family:Inter,system-ui,sans-serif">CSS</text>
-        <text x="218.2" y="243.8" text-anchor="middle" style="fill:var(--muted);font-size:12px;font-family:Inter,system-ui,sans-serif">C</text>
-        <text x="81.8" y="243.8" text-anchor="middle" style="fill:var(--muted);font-size:12px;font-family:Inter,system-ui,sans-serif">Git &amp; GitHub</text>
-        <text x="39.7" y="114.2" text-anchor="middle" style="fill:var(--muted);font-size:12px;font-family:Inter,system-ui,sans-serif">JavaScript</text>
-        </svg>
-      <ul class="radar-legend"><li>HTML — <b>80%</b></li><li>CSS — <b>70%</b></li><li>C Programming — <b>65%</b></li><li>Git &amp; GitHub — <b>60%</b></li><li>JavaScript — <b>45%</b></li></ul>
-    </div>
-    <p class="sub" data-i18n="radar_note">Same levels as the Skills bars above, shown as a chart.</p>  </section>
+  </section>
 </div>
 
 <div class="band gh-band">
@@ -1861,7 +1832,6 @@ b.addEventListener('click', () => {
   "goal_h": "৫০টি প্রজেক্টের পথে",
   "goal_to_go": "আরও ৭টি বাকি",
   "surprise": "সারপ্রাইজ — যেকোনো একটি প্রজেক্ট খুলুন",
-  "radar_note": "উপরের Skills বারের একই মাত্রা, চার্ট আকারে।",
   "eb_faq": "সাধারণ প্রশ্ন",
   "faq_h": "প্রশ্ন ও উত্তর",
   "faq_sub": "যা সবাই সবচেয়ে বেশি জানতে চায়:",
