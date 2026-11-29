@@ -247,7 +247,7 @@
   #topBtn.show { opacity:1; pointer-events:auto; }
   @media (prefers-reduced-motion:reduce) {
     html { scroll-behavior:auto; }
-    .wash1, .wash2, .dot, .f-chip-float, .caret, .glow, .rings, .orbit, .marquee-track, .bar i::after { animation:none; }
+    .wash1, .wash2, .dot, .f-chip-float, .caret, .glow, .rings, .marquee-track, .bar i::after { animation:none; }
     .hero-grid > div:first-child, .photo-wrap, .stats, #projects.visible .card { animation:none; }
     .palette, .palette-overlay, html.t-anim, html.t-anim body, html.t-anim header { transition:none !important; }
   }
@@ -255,15 +255,15 @@
     .hero { padding:64px 0 48px; }
     .hero-grid { grid-template-columns:1fr; gap:36px; }
     .hero h1 { font-size:52px; }
-    .cutout { width:220px; }
-    .rings, .orbit { width:280px; }
+    .cutout { width:200px; }
+    .rings { width:320px; }
     .float-chips { position:absolute; inset:0; pointer-events:none; }
     .f-chip-float { position:absolute; padding:6px 10px; font-size:12px; gap:5px; }
-    .fc1 { top:4%; left:-8px; }
-    .fc2 { top:22%; right:-8px; }
-    .fc3 { top:44%; left:-8px; }
-    .fc4 { top:63%; right:-8px; bottom:auto; }
-    .fc5 { top:80%; left:-8px; }
+    .fc1 { top:12%; left:-8px; }
+    .fc2 { top:30%; right:-8px; }
+    .fc3 { top:48%; left:-8px; }
+    .fc4 { top:64%; right:-8px; bottom:auto; }
+    .fc5 { top:70%; left:-8px; }
     .proof { padding-right:74px; }
     .cols { grid-template-columns:1fr; gap:24px; }
     .now-grid { grid-template-columns:1fr; }
@@ -283,7 +283,8 @@
     .watermark { font-size:clamp(110px,34vw,200px); }
   }
   @media (max-width:380px){
-    .cutout { width:220px; }
+    .cutout { width:180px; }
+    .rings { width:260px; }
     .f-chip-float { padding:5px 8px; font-size:11px; }
   }
 
@@ -306,9 +307,6 @@
   .rings { border:1px dashed rgba(56,189,248,.45); animation:spinSlow 90s linear infinite; }
   @keyframes spinSlow { from { transform:translateX(-50%) rotate(0deg); } to { transform:translateX(-50%) rotate(360deg); } }
   .rings::after { border:1px solid rgba(56,189,248,.30); }
-  .orbit { position:absolute; top:-8px; left:50%; width:100%; max-width:440px; aspect-ratio:1; pointer-events:none; z-index:1; animation:orbitSpin 14s linear infinite; }
-  @keyframes orbitSpin { from { transform:translateX(-50%) rotate(0deg); } to { transform:translateX(-50%) rotate(360deg); } }
-  .orbit-dot { position:absolute; top:-5px; left:50%; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:var(--sky); box-shadow:0 0 12px 3px rgba(56,189,248,.8); }
   .btn-solid:hover { box-shadow:0 10px 26px rgba(2,132,199,.35); }
   [data-theme="dark"] .btn-solid:hover { box-shadow:0 10px 26px rgba(56,189,248,.35); }
 
@@ -608,7 +606,6 @@
       <figure class="photo-wrap">
         <div class="glow" aria-hidden="true"></div>
         <div class="rings" aria-hidden="true"></div>
-        <div class="orbit" aria-hidden="true"><span class="orbit-dot"></span></div>
         <img class="cutout" src="profile-cutout.png" alt="Nafiz Bin Azad">
         <figcaption data-i18n-html="caption"><b>Nafiz Bin Azad</b><span>— Dhaka, Bangladesh</span></figcaption>
         <div class="float-chips">
@@ -1582,31 +1579,6 @@ b.addEventListener('click', () => {
   // Back to top visibility
   const topBtn = document.getElementById('topBtn');
   addEventListener('scroll', () => topBtn.classList.toggle('show', scrollY > 500), { passive: true });
-
-  // Hero parallax depth — glow/rings/orbit/chips/photo drift at different rates on scroll
-  (function () {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var hero = document.querySelector('.hero');
-    var wrap = document.querySelector('.photo-wrap');
-    if (!hero || !wrap) return;
-    var glow = wrap.querySelector('.glow'), rings = wrap.querySelector('.rings'),
-        orbit = wrap.querySelector('.orbit'), chips = wrap.querySelector('.float-chips'),
-        cut = wrap.querySelector('.cutout');
-    var ticking = false;
-    function applyParallax() {
-      ticking = false;
-      var y = scrollY;
-      if (y > hero.offsetHeight + 200) return;
-      if (glow) glow.style.top = (y * 0.10) + 'px';
-      if (rings) rings.style.top = (-8 + y * 0.07) + 'px';
-      if (orbit) orbit.style.top = (-8 + y * 0.07) + 'px';
-      if (chips) chips.style.transform = 'translateY(' + (y * 0.04) + 'px)';
-      if (cut) cut.style.transform = 'translateY(' + (y * 0.02) + 'px)';
-    }
-    addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(applyParallax); }
-    }, { passive: true });
-  })();
 
   // Theme toggle (persisted; respects OS preference on first visit)
   const themeBtn = document.getElementById('themeBtn');
