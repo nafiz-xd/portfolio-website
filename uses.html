@@ -377,7 +377,14 @@
 <script>
   try {
     var _t = localStorage.getItem('nafiz-theme');
-    if (!_t) _t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    if (!_t) {
+      // No manual choice yet: after sunset in Dhaka (18:00) or before 06:00,
+      // default to dark. A manual choice in localStorage always wins.
+      var _dh = 12;
+      try { _dh = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', hour: 'numeric', hour12: false }).format(new Date()) % 24; } catch (e) {}
+      if (_dh >= 18 || _dh < 6) _t = 'dark';
+      else _t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
     document.documentElement.setAttribute('data-theme', _t);
   } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
 </script>
@@ -423,7 +430,7 @@
   </section>
   <section class="case-sec">
     <h3>Services</h3>
-    <ul><li><b>FormSubmit</b> — powers the contact and newsletter forms on this site.</li></ul>
+    <ul><li><b>FormSubmit</b> — powers the contact form on this site.</li></ul>
   </section>
 </div>
 <footer>© 2026 Nafiz Bin Azad · Dhaka, Bangladesh · Built with HTML, CSS &amp; JavaScript</footer>
