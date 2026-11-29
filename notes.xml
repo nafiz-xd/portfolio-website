@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Nafiz Bin Azad — Notes</title>
+    <link>https://nafiz-xd.github.io/portfolio-website/#notes</link>
+    <description>Short things Nafiz has learned while building — written plainly, from his own practice.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 +0600</lastBuildDate>
+    <item>
+      <title>C · Functions</title>
+      <link>https://nafiz-xd.github.io/portfolio-website/#notes</link>
+      <description>Functions keep code tidy. In C, a function takes inputs (parameters), does one job, and can return a value. Splitting a big program into small functions makes it easier to read, test and fix.</description>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0600</pubDate>
+      <guid isPermaLink="false">nafiz-notes-1</guid>
+    </item>
+    <item>
+      <title>C · Arrays &amp; pointers</title>
+      <link>https://nafiz-xd.github.io/portfolio-website/#notes</link>
+      <description>Arrays, strings and pointers. An array holds many values in one variable; a string is an array of characters. A pointer holds the address of a variable, not the value itself. File handling lets a program save data and read it back later.</description>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0600</pubDate>
+      <guid isPermaLink="false">nafiz-notes-2</guid>
+    </item>
+    <item>
+      <title>Git · Rebase</title>
+      <link>https://nafiz-xd.github.io/portfolio-website/#notes</link>
+      <description>Rebase keeps history clean. Git rebase moves my commits on top of the latest main, so the history stays in a straight, readable line instead of a tangle of merges. I am still learning it — one small practice at a time.</description>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0600</pubDate>
+      <guid isPermaLink="false">nafiz-notes-3</guid>
+    </item>
+  </channel>
+</rss>
